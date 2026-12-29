@@ -23,6 +23,26 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Yash — AI & ML Engineer" },
       { property: "og:description", content: "AI command center portfolio featuring Climora, Smart Spam AI, Nexus Speech AI, JARVIS, and the Human Digital Twin research concept." },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": "https://yashsportfolio.lovable.app/#person",
+          name: "Yash Ravindra Kadam",
+          alternateName: "Yash Kadam",
+          url: "https://yashsportfolio.lovable.app/",
+          image: "https://yashsportfolio.lovable.app/__l5e/assets-v1/2e99780d-df91-4e79-9883-221a40d2e303/yash-outdoor-portrait.jpeg",
+          description: "AI and Machine Learning engineering student building intelligent systems and software applications.",
+          sameAs: [
+            "https://www.linkedin.com/in/yash-kadam-15ba59350/",
+            "https://github.com/Yashhh0029/",
+            "https://substack.com/@yashravindrakadam",
+          ],
+        }),
+      },
+    ],
   }),
 });
 
