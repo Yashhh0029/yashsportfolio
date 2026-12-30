@@ -9,10 +9,18 @@ import {
   MapPin, ShieldCheck, ScanLine, Users, EyeOff,
 } from "lucide-react";
 
-import heroPhoto from "@/assets/yash-hero.jpeg";
 import formalPhoto from "@/assets/yash-formal.jpeg";
 import newPortrait from "@/assets/yash-outdoor-portrait.jpeg.asset.json";
 import resumeAsset from "@/assets/Yash_kadam_9168510029.pdf.asset.json";
+import profileSquareAsset from "@/assets/yash-ravindra-kadam-square.jpg.asset.json";
+import profilePortraitAsset from "@/assets/yash-ravindra-kadam-portrait.jpg.asset.json";
+import profileLandscapeAsset from "@/assets/yash-ravindra-kadam-landscape.jpg.asset.json";
+
+const profileImageUrls = {
+  square: `https://yashsportfolio.lovable.app${profileSquareAsset.url}`,
+  portrait: `https://yashsportfolio.lovable.app${profilePortraitAsset.url}`,
+  landscape: `https://yashsportfolio.lovable.app${profileLandscapeAsset.url}`,
+};
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -33,7 +41,7 @@ export const Route = createFileRoute("/")({
           name: "Yash Ravindra Kadam",
           alternateName: "Yash Kadam",
           url: "https://yashsportfolio.lovable.app/",
-          image: "https://yashsportfolio.lovable.app/__l5e/assets-v1/2e99780d-df91-4e79-9883-221a40d2e303/yash-outdoor-portrait.jpeg",
+          image: [profileImageUrls.portrait, profileImageUrls.square, profileImageUrls.landscape],
           description: "AI and Machine Learning engineering student building intelligent systems and software applications.",
           sameAs: [
             "https://www.linkedin.com/in/yash-kadam-15ba59350/",
@@ -416,7 +424,14 @@ function Hero() {
         >
           <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative w-full h-full">
             <div className="absolute inset-0 rounded-[2rem] overflow-hidden glass-strong glow-cyan">
-              <img src={heroPhoto} alt="Yash — AI & ML Engineer at workstation" className="w-full h-full object-cover" />
+              <img
+                src={profileImageUrls.portrait}
+                alt="Yash Ravindra Kadam - AI and Machine Learning Developer"
+                width={1023}
+                height={1537}
+                fetchPriority="high"
+                className="w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
               <div className="absolute inset-0 scanline pointer-events-none opacity-40" />
               {/* HUD overlays */}
