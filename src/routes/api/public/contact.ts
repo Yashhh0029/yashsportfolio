@@ -129,6 +129,7 @@ function validate(input: unknown) {
 }
 
 export const Route = createFileRoute("/api/public/contact")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

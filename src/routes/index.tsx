@@ -12,17 +12,12 @@ import {
 import formalPhoto from "@/assets/yash-formal.jpeg";
 import newPortrait from "@/assets/yash-outdoor-portrait.jpeg.asset.json";
 import resumeAsset from "@/assets/Yash_kadam_9168510029.pdf.asset.json";
-import profileSquareAsset from "@/assets/yash-ravindra-kadam-square.jpg.asset.json";
-import profilePortraitAsset from "@/assets/yash-ravindra-kadam-portrait.jpg.asset.json";
-import profileLandscapeAsset from "@/assets/yash-ravindra-kadam-landscape.jpg.asset.json";
+import profilePortraitAsset from "@/assets/yash-ravindra-kadam.jpg.asset.json";
 
-const profileImageUrls = {
-  square: `https://yashsportfolio.lovable.app${profileSquareAsset.url}`,
-  portrait: `https://yashsportfolio.lovable.app${profilePortraitAsset.url}`,
-  landscape: `https://yashsportfolio.lovable.app${profileLandscapeAsset.url}`,
-};
+const profileImageUrl = `https://yashsportfolio.lovable.app${profilePortraitAsset.url}`;
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   component: Portfolio,
   head: () => ({
     meta: [
@@ -30,6 +25,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Portfolio of Yash — AI & ML Engineer. Building intelligent systems: NEST community matching, PRIVASCOPE data firewall, production ML pipelines, NLP, speech intelligence, and applied research." },
       { property: "og:title", content: "Yash — AI & ML Engineer" },
       { property: "og:description", content: "AI command center portfolio featuring Climora, Smart Spam AI, Nexus Speech AI, JARVIS, and the Human Digital Twin research concept." },
+      { property: "og:image", content: profileImageUrl },
+      { property: "og:image:alt", content: "Yash Ravindra Kadam, AI and Machine Learning engineering student" },
     ],
     scripts: [
       {
@@ -41,7 +38,7 @@ export const Route = createFileRoute("/")({
           name: "Yash Ravindra Kadam",
           alternateName: "Yash Kadam",
           url: "https://yashsportfolio.lovable.app/",
-          image: [profileImageUrls.portrait, profileImageUrls.square, profileImageUrls.landscape],
+          image: profileImageUrl,
           description: "AI and Machine Learning engineering student building intelligent systems and software applications.",
           sameAs: [
             "https://www.linkedin.com/in/yash-kadam-15ba59350/",
@@ -425,11 +422,12 @@ function Hero() {
           <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative w-full h-full">
             <div className="absolute inset-0 rounded-[2rem] overflow-hidden glass-strong glow-cyan">
               <img
-                src={profileImageUrls.portrait}
-                alt="Yash Ravindra Kadam - AI and Machine Learning Developer"
+                src={profileImageUrl}
+                alt="Yash Ravindra Kadam, AI and Machine Learning engineering student"
                 width={1023}
                 height={1537}
                 fetchPriority="high"
+                sizes="(min-width: 768px) 40vw, 90vw"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
@@ -1690,7 +1688,7 @@ function Footer() {
 /* ============================================================ */
 
 function Portfolio() {
-  const [entered, setEntered] = useState(false);
+  const [entered, setEntered] = useState(true);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
